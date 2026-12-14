@@ -400,6 +400,47 @@
 
   loadSavedReviews();
 
+  // Lightbox for documentation photos
+  var lightbox = $("photo-lightbox");
+  var lightboxImg = $("lightbox-img");
+  var lightboxCaption = $("lightbox-caption");
+  var lightboxClose = $("lightbox-close");
+  var lightboxBackdrop = $("lightbox-backdrop");
+
+  function openLightbox(src, caption, altText) {
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = altText || caption || "Foto dokumentasi pengantaran CHATIP";
+    lightboxCaption.textContent = caption || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lightboxImg) lightboxImg.src = "";
+  }
+
+  document.querySelectorAll(".doc-item, .rev-photo-btn").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      var img = this.querySelector("img");
+      openLightbox(
+        this.getAttribute("data-src"),
+        this.getAttribute("data-caption"),
+        img ? img.alt : ""
+      );
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLightbox();
+  });
+
   $("salin-pesan").addEventListener("click", function () {
     if (!validateForm()) return;
 
