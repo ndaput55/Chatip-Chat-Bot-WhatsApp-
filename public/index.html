@@ -1,294 +1,487 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHATIP - Pesan Makanan lewat Chat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #e9efec;
-    --panel: #ffffff;
-    --ink: #17231f;
-    --muted: #64756e;
-    --brand: #14463a;
-    --brand-soft: #dcebe5;
-    --chili: #d93a2b;
-    --line: #d5dfda;
-    --radius-lg: 20px;
-    --radius-sm: 10px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    font-family: "Figtree", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    display: flex;
-    justify-content: center;
-  }
-  .app {
-    width: 100%;
-    max-width: 520px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    background: var(--panel);
-    border-left: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-  }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CHATIP — Antar Danusan &amp; Barang Ketinggalan Mahasiswa</title>
+  <meta name="description" content="Layanan kurir mahasiswa CHATIP: antar pesanan danusan dan ambilkan barang ketinggalan di kos ke kampus. Tarif transparan Rp 2.000/km, pesan langsung lewat WhatsApp.">
+  <meta name="theme-color" content="#0f1a33">
 
-  header {
-    background: var(--brand);
-    color: #fff;
-    padding: 18px 20px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .logo {
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    background: var(--chili);
-    display: grid; place-items: center;
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-weight: 800; font-size: 22px;
-    flex-shrink: 0;
-  }
-  header h1 {
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: 0.01em;
-    line-height: 1.1;
-  }
-  header p { font-size: 13px; opacity: .8; margin-top: 2px; }
-  .status { margin-left: auto; font-size: 12px; display: flex; align-items: center; gap: 6px; opacity: .9; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd38d; }
-  .dot.off { background: #f0a39b; }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CHATIP — Antar Danusan &amp; Barang Ketinggalan">
+  <meta property="og:description" content="Danusan sampai tepat waktu, barang ketinggalan di kos nggak jadi masalah. Tarif Rp 2.000/km, pesan langsung via WhatsApp.">
+  <meta property="og:locale" content="id_ID">
 
-  #messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: var(--bg);
-  }
-  .msg {
-    max-width: 82%;
-    padding: 10px 14px;
-    font-size: 15px;
-    line-height: 1.45;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-  }
-  .msg.bot {
-    align-self: flex-start;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 4px var(--radius-lg) var(--radius-lg) var(--radius-lg);
-  }
-  .msg.user {
-    align-self: flex-end;
-    background: var(--brand);
-    color: #fff;
-    border-radius: var(--radius-lg) 4px var(--radius-lg) var(--radius-lg);
-  }
-  .msg.error {
-    align-self: flex-start;
-    background: #fdeceb;
-    border: 1px solid #f1b8b3;
-    color: #8a2018;
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-  }
-  .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
-  .typing span {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--muted);
-    animation: blink 1.2s infinite ease-in-out;
-  }
-  .typing span:nth-child(2) { animation-delay: .15s; }
-  .typing span:nth-child(3) { animation-delay: .3s; }
-  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1a33'/%3E%3Crect x='10' y='10' width='44' height='44' rx='11' fill='%23ffd23f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%2314213d'%3EC%3C/text%3E%3C/svg%3E">
 
-  .quick {
-    display: flex;
-    gap: 8px;
-    padding: 10px 16px 0;
-    overflow-x: auto;
-    background: var(--panel);
-    border-top: 1px solid var(--line);
-  }
-  .quick button {
-    flex-shrink: 0;
-    border: 1px solid var(--brand);
-    background: var(--brand-soft);
-    color: var(--brand);
-    font: 500 14px "Figtree", sans-serif;
-    padding: 7px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .quick button:hover { background: var(--brand); color: #fff; }
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('chatip-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-  .composer {
-    display: flex;
-    gap: 10px;
-    padding: 12px 16px 16px;
-    background: var(--panel);
-  }
-  .composer input {
-    flex: 1;
-    font: 400 15px "Figtree", sans-serif;
-    padding: 12px 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    outline: none;
-    color: var(--ink);
-  }
-  .composer input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
-  .composer button {
-    border: none;
-    background: var(--chili);
-    color: #fff;
-    font: 600 15px "Figtree", sans-serif;
-    padding: 0 22px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .composer button:disabled { opacity: .5; cursor: not-allowed; }
-  button:focus-visible { outline: 3px solid var(--chili); outline-offset: 2px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .typing span { animation: none; opacity: .6; }
-  }
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="logo">C</div>
-    <div>
-      <h1>CHATIP</h1>
-      <p>Pesan makanan lewat chat</p>
+  <a class="skip-link" href="#pesan">Langsung ke form pemesanan</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top-bar">
+    <div class="wrap header-inner">
+      <a class="logo" href="#beranda" aria-label="Beranda CHATIP">
+        <span class="logo-badge" aria-hidden="true">C</span>
+        <span>CHATIP</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#cara-kerja">Cara Pesan</a>
+        <a href="#tarif">Tarif</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema terang/gelap" title="Ganti tema">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a class="btn-nav" href="#pesan">Pesan Sekarang</a>
+        <button type="button" class="icon-btn mobile-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Online</span></div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap mobile-menu-inner">
+        <a href="#layanan">Layanan</a>
+        <a href="#cara-kerja">Cara Pesan</a>
+        <a href="#tarif">Tarif</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#pesan">Pesan via WhatsApp</a>
+      </div>
+    </div>
   </header>
 
-  <div id="messages" aria-live="polite"></div>
+  <main id="beranda">
+    <!-- Hero Section -->
+    <section class="hero-band">
+      <div class="blob b1" aria-hidden="true"></div>
+      <div class="blob b2" aria-hidden="true"></div>
 
-  <div class="quick" id="quick">
-    <button type="button">Lihat menu</button>
-    <button type="button">Keranjang saya</button>
-    <button type="button">Slot pengantaran</button>
-    <button type="button">Cek pesanan</button>
-  </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Kurir Mahasiswa • Senin–Sabtu, 07.00–18.00
+          </div>
+          <h1>
+            <span class="ln"><span style="--d:0">Danusan sampai,</span></span>
+            <span class="ln"><span style="--d:1">barang ketinggalan</span></span>
+            <span class="ln"><span style="--d:2">nggak jadi masalah.</span></span>
+          </h1>
+          <p class="lead">
+            Kami bantu antar pesanan danusan ke pembeli, dan ambilkan barang yang ketinggalan di kos atau rumah sebelum kelas dimulai.
+          </p>
 
-  <form class="composer" id="composer" autocomplete="off">
-    <input id="input" type="text" placeholder="Tulis pesan, misalnya: pesan nasi goreng 2" aria-label="Pesan">
-    <button type="submit" id="sendBtn">Kirim</button>
-  </form>
-</div>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#pesan">Pesan Sekarang</a>
+            <a class="btn btn-ghost" href="https://wa.me/6283139721860?text=Halo%20CHATIP%2C%20saya%20mau%20tanya%20soal%20layanan%20antar." target="_blank" rel="noopener noreferrer">
+              Chat Admin (0831-3972-1860)
+            </a>
+          </div>
 
-<script>
-  // ====== PENGATURAN (sesuaikan dengan server.js Anda) ======
-  const API_URL = "/api/chat";   // endpoint POST yang menerima { message, sessionId }
-  // Balasan server dibaca dari salah satu field: reply, message, atau response
-  // ==========================================================
+          <svg class="scene" viewBox="0 0 560 190" role="img" aria-label="Ilustrasi rute kurir CHATIP bergerak dari Kos menuju Kampus">
+            <path id="rt" class="path" d="M56 142 C155 24 265 178 355 86 S476 42 504 58" />
+            <circle cx="56" cy="142" r="9" fill="#ffffff" />
+            <circle cx="504" cy="58" r="9" fill="#ffd23f" />
+            <circle class="ring" cx="504" cy="58" r="9" />
+            <text x="56" y="172" text-anchor="middle">Kos / Rumah</text>
+            <text x="504" y="92" text-anchor="middle">Kampus</text>
+            <g>
+              <circle r="21" fill="#ffd23f" stroke="#0f1a33" stroke-width="3" />
+              <text y="7" text-anchor="middle" style="font-size:21px;opacity:1">🛵</text>
+              <animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1">
+                <mpath href="#rt" />
+              </animateMotion>
+            </g>
+          </svg>
+        </div>
 
-  const messagesEl = document.getElementById("messages");
-  const form = document.getElementById("composer");
-  const input = document.getElementById("input");
-  const sendBtn = document.getElementById("sendBtn");
-  const statusDot = document.getElementById("statusDot");
-  const statusText = document.getElementById("statusText");
+        <!-- Quick Estimator Card -->
+        <aside class="calc-card" id="hitung" aria-label="Kalkulator perkiraan ongkir">
+          <div class="calc-head">
+            <h2>Hitung Ongkir Cepat</h2>
+            <span class="rate-badge">Rp 2.000 / km</span>
+          </div>
 
-  function getSessionId() {
-    try {
-      let id = localStorage.getItem("chatip_session");
-      if (!id) {
-        id = "web-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-        localStorage.setItem("chatip_session", id);
-      }
-      return id;
-    } catch (e) {
-      return "web-" + Date.now().toString(36);
-    }
-  }
-  const sessionId = getSessionId();
+          <div class="seg" role="radiogroup" aria-label="Pilih jenis layanan">
+            <div>
+              <input type="radio" name="calc-layanan" id="l-danus" value="danus" checked>
+              <label for="l-danus">
+                <strong>🍱 Antar danusan</strong>
+                <small>Kirim ke pembeli / titik temu</small>
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="calc-layanan" id="l-tinggal" value="tinggal">
+              <label for="l-tinggal">
+                <strong>🎒 Barang ketinggalan</strong>
+                <small>Ambil di kos antar ke kampus</small>
+              </label>
+            </div>
+          </div>
 
-  function addMessage(text, type) {
-    const div = document.createElement("div");
-    div.className = "msg " + type;
-    div.textContent = text;
-    messagesEl.appendChild(div);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return div;
-  }
+          <div class="range-wrap">
+            <label for="jarak" class="range-label">
+              <span>Perkiraan jarak</span>
+              <output id="o-jarak" for="jarak">2 km</output>
+            </label>
+            <input type="range" id="jarak" min="1" max="15" step="1" value="2">
+            <div class="range-scale" aria-hidden="true">
+              <span>1 km</span>
+              <span>8 km</span>
+              <span>15 km</span>
+            </div>
+          </div>
 
-  function addTyping() {
-    const div = document.createElement("div");
-    div.className = "msg bot";
-    div.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
-    messagesEl.appendChild(div);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return div;
-  }
+          <p class="hint" id="hint">Rp 2.000 per km, tarif transparan tanpa biaya tersembunyi.</p>
 
-  function setOnline(ok) {
-    statusDot.classList.toggle("off", !ok);
-    statusText.textContent = ok ? "Online" : "Terputus";
-  }
+          <div class="total-box" aria-live="polite">
+            <div>
+              <small>Perkiraan ongkir</small>
+              <span id="ket">Antar danusan • 2 km</span>
+            </div>
+            <strong id="harga">Rp 4.000</strong>
+          </div>
 
-  async function sendMessage(text) {
-    text = text.trim();
-    if (!text) return;
+          <a class="btn btn-primary btn-block" href="#pesan" id="lanjut-pesan">Lanjut Isi Detail Pesanan</a>
+        </aside>
+      </div>
+    </section>
 
-    addMessage(text, "user");
-    input.value = "";
-    sendBtn.disabled = true;
-    const typing = addTyping();
+    <!-- Ticker -->
+    <div class="mq" aria-hidden="true">
+      <div class="mq-track">
+        <span>Risoles</span><span>Dimsum</span><span>Charger laptop</span><span>Jas almamater</span><span>Pudding cup</span><span>Tugas cetak</span><span>Brownies</span><span>Kunci motor</span>
+        <span>Risoles</span><span>Dimsum</span><span>Charger laptop</span><span>Jas almamater</span><span>Pudding cup</span><span>Tugas cetak</span><span>Brownies</span><span>Kunci motor</span>
+      </div>
+    </div>
 
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, sessionId: sessionId })
-      });
-      if (!res.ok) throw new Error("Server membalas status " + res.status);
-      const data = await res.json();
-      typing.remove();
-      setOnline(true);
-      addMessage(data.reply || data.message || data.response || "(balasan kosong)", "bot");
-    } catch (err) {
-      typing.remove();
-      setOnline(false);
-      addMessage(
-        "Pesan tidak terkirim: " + err.message +
-        ". Pastikan server berjalan dan endpoint " + API_URL + " sesuai dengan server.js.",
-        "error"
-      );
-    } finally {
-      sendBtn.disabled = false;
-      input.focus();
-    }
-  }
+    <!-- Services -->
+    <section id="layanan" class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <span class="eyebrow">Layanan Kami</span>
+          <h2 class="title">Dua layanan, satu tujuan: sampai tepat waktu</h2>
+          <p class="subtitle">Dirancang khusus untuk kebutuhan harian mahasiswa di dalam maupun sekitar kampus.</p>
+        </div>
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    sendMessage(input.value);
-  });
+        <div class="grid2">
+          <article class="card svc rv" style="--i:0">
+            <div class="ico" aria-hidden="true">🍱</div>
+            <h3>Antar danusan</h3>
+            <p>Untuk kamu atau organisasi yang jualan danusan dan tidak sempat mengantar satu per satu ke pembeli.</p>
+            <ul>
+              <li>Antar ke fakultas, kos, atau titik temu sekitar kampus</li>
+              <li>Bisa banyak pesanan sekaligus dalam satu rute hemat</li>
+              <li>Makanan dibawa dengan box agar kemasan tetap rapi</li>
+            </ul>
+          </article>
 
-  document.querySelectorAll("#quick button").forEach(function (btn) {
-    btn.addEventListener("click", function () { sendMessage(btn.textContent); });
-  });
+          <article class="card svc rv" style="--i:1">
+            <div class="ico" aria-hidden="true">🎒</div>
+            <h3>Barang ketinggalan</h3>
+            <p>Laptop, charger, jas almamater, kunci, atau tugas cetak yang tertinggal di kos atau rumah.</p>
+            <ul>
+              <li>Kurir langsung menjemput dari kos atau rumahmu</li>
+              <li>Diantar ke gedung kuliah, sekretariat, atau ruang kelas</li>
+              <li>Kabar real-time via WhatsApp saat barang diambil &amp; diterima</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  addMessage("Halo! Saya CHATIP. Saya bisa bantu kamu melihat menu, mengisi keranjang, memilih slot pengantaran, dan membuat pesanan. Mau mulai dari mana?", "bot");
-</script>
+    <!-- Steps -->
+    <section id="cara-kerja" class="section band">
+      <div class="wrap">
+        <div class="section-head rv">
+          <span class="eyebrow eyebrow-dark">Alur Pemesanan</span>
+          <h2 class="title">Empat langkah, selesai</h2>
+        </div>
+
+        <ol class="steps rv">
+          <li style="--i:0"><b>Hitung ongkir</b><span>Pilih layanan dan sesuaikan perkiraan jarak.</span></li>
+          <li style="--i:1"><b>Isi detail pesanan</b><span>Tulis titik ambil, tujuan, isi paket, dan jam antar.</span></li>
+          <li style="--i:2"><b>Konfirmasi WhatsApp</b><span>Admin mengecek slot dan menugaskan kurir terdekat.</span></li>
+          <li style="--i:3"><b>Barang diantar</b><span>Kamu dapat kabar langsung saat paket diambil dan sampai.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="tarif" class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <span class="eyebrow">Transparan</span>
+          <h2 class="title">Tarif yang masuk uang saku</h2>
+          <p class="subtitle">Hitungannya jelas sejak awal. Untuk rute danusan multi-titik, admin bantu optimalkan rute terhemat.</p>
+        </div>
+
+        <div class="tablebox rv">
+          <table>
+            <thead>
+              <tr>
+                <th>Layanan</th>
+                <th>Tarif Dasar</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Antar danusan</strong></td>
+                <td><span class="price-pill">Rp 2.000 / km</span></td>
+                <td>Bisa gabung beberapa titik pembeli dalam satu rute</td>
+              </tr>
+              <tr>
+                <td><strong>Barang ketinggalan</strong></td>
+                <td><span class="price-pill">Rp 2.000 / km</span></td>
+                <td>Langsung jemput &amp; antar prioritas sebelum kelas mulai</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="ulasan" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head rv">
+          <span class="eyebrow">Cerita Pelanggan</span>
+          <h2 class="title">Sudah terbantu saat mepet jadwal</h2>
+        </div>
+
+        <div class="grid3">
+          <figure class="card rev rv" style="--i:0">
+            <div class="rev-media rev-media-1" aria-hidden="true">💻</div>
+            <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+            <blockquote>“Laptop ketinggalan di kos jam 7, jam 8 ada kuis. Kurirnya sampai sebelum kelas mulai, aman banget.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">N</span>
+              <span><b>Nadia</b><small>Mahasiswa semester 5</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rv" style="--i:1">
+            <div class="rev-media rev-media-2" aria-hidden="true">🍱</div>
+            <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+            <blockquote>“Pesanan 20 box risoles ke tiga fakultas diantar dalam satu rute. Saya tinggal fokus kuliah &amp; jualan.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">R</span>
+              <span><b>Rizky</b><small>Penjual danusan organisasi</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rv" style="--i:2">
+            <div class="rev-media rev-media-3" aria-hidden="true">🧥</div>
+            <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+            <blockquote>“Ongkirnya jelas Rp 2.000 per km tanpa biaya aneh-aneh. Jas almamater sampai tepat waktu buat acara.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">S</span>
+              <span><b>Salsa</b><small>Mahasiswa semester 3</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="pesan" class="section">
+      <div class="wrap order-grid">
+        <div class="order-info rv">
+          <span class="eyebrow">Form Pemesanan</span>
+          <h2 class="title">Pesan sekarang lewat WhatsApp</h2>
+          <p class="subtitle">
+            Lengkapi data di samping, lalu tekan tombol kirim. WhatsApp admin CHATIP (<strong>0831-3972-1860</strong>) akan otomatis terbuka dengan rincian pesanan siap kirim.
+          </p>
+
+          <div class="order-highlights">
+            <div class="hl-item">
+              <span class="hl-ico" aria-hidden="true">⚡</span>
+              <div>
+                <b>Respon cepat admin</b>
+                <small>Cek ketersediaan kurir &amp; konfirmasi rute dalam hitungan menit.</small>
+              </div>
+            </div>
+            <div class="hl-item">
+              <span class="hl-ico" aria-hidden="true">💬</span>
+              <div>
+                <b>Butuh rute multi-titik?</b>
+                <small>Kamu bisa tulis beberapa tujuan sekaligus di kolom tujuan antar atau langsung chat admin.</small>
+              </div>
+            </div>
+            <div class="hl-item">
+              <span class="hl-ico" aria-hidden="true">💳</span>
+              <div>
+                <b>Pembayaran fleksibel</b>
+                <small>Tunai ke kurir atau transfer setelah dikonfirmasi admin.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="card order-form rv" id="order-form" novalidate style="--i:1">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="f-layanan">Jenis layanan</label>
+              <select id="f-layanan" name="layanan">
+                <option value="danus">Antar danusan</option>
+                <option value="tinggal">Barang ketinggalan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-jarak">Perkiraan jarak (km)</label>
+              <input type="number" id="f-jarak" name="jarak" min="1" max="30" value="2" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="nama">Nama pemesan <span class="req">*</span></label>
+              <input type="text" id="nama" name="nama" autocomplete="name" placeholder="Contoh: Raka Pratama" required>
+            </div>
+            <div class="field">
+              <label for="nowa">Nomor WhatsApp kamu</label>
+              <input type="tel" id="nowa" name="nowa" autocomplete="tel" placeholder="Opsional: 08xx..." inputmode="tel">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="jemput">Titik ambil <span class="req">*</span></label>
+            <textarea id="jemput" name="jemput" rows="2" placeholder="Contoh: Kos Melati, Jl. Raya Rungkut No. 5 (titip di ibu kos / satpam)" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="antar">Tujuan antar <span class="req">*</span></label>
+            <textarea id="antar" name="antar" rows="2" placeholder="Contoh: Gedung A Fakultas Teknik, ruang 3.2 (atau daftar titik pembeli danusan)" required></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="isi">Isi paket <span class="req">*</span></label>
+              <input type="text" id="isi" name="isi" placeholder="Contoh: 5 box risoles / charger laptop" required>
+            </div>
+            <div class="field">
+              <label for="slot">Jam antar</label>
+              <select id="slot" name="slot">
+                <option value="Secepatnya">Secepatnya</option>
+                <option value="Pagi (07.00–10.00)">Pagi (07.00–10.00)</option>
+                <option value="Siang (11.00–14.00)">Siang (11.00–14.00)</option>
+                <option value="Sore (15.00–18.00)">Sore (15.00–18.00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="catatan">Catatan tambahan</label>
+            <input type="text" id="catatan" name="catatan" placeholder="Opsional: warna tas, kontak penerima, atau patokan lokasi">
+          </div>
+
+          <div class="summary-bar" aria-live="polite">
+            <div>
+              <small>Estimasi ongkir</small>
+              <span id="form-ket">Antar danusan • 2 km</span>
+            </div>
+            <strong id="form-harga">Rp 4.000</strong>
+          </div>
+
+          <p class="err" id="err" role="alert" aria-live="assertive"></p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="kirim">
+            Kirim Pesanan ke WhatsApp
+          </button>
+
+          <div class="form-alt-actions">
+            <button type="button" class="btn-link" id="salin-pesan">Salin format pesanan</button>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head rv">
+          <span class="eyebrow">Tanya Jawab</span>
+          <h2 class="title">Pertanyaan yang sering muncul</h2>
+        </div>
+
+        <div class="faq-list rv">
+          <details>
+            <summary>Berapa lama barang ketinggalan sampai?</summary>
+            <p>Setelah dikonfirmasi admin di WhatsApp, kurir langsung menuju titik ambil. Untuk jarak dekat biasanya sampai dalam 20–30 menit tergantung kondisi jalan.</p>
+          </details>
+          <details>
+            <summary>Bisa antar banyak pesanan danusan sekaligus?</summary>
+            <p>Bisa. Kirimkan daftar tujuan lewat form atau langsung chat WhatsApp, nanti admin bantu menyusun satu rute supaya ongkirnya lebih hemat.</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara membayar?</summary>
+            <p>Kamu bisa bayar tunai ke kurir saat barang diterima atau transfer setelah dikonfirmasi admin.</p>
+          </details>
+          <details>
+            <summary>Barang apa yang tidak bisa diantar?</summary>
+            <p>Barang ilegal, bahan berbahaya atau mudah meledak, serta hewan hidup tidak kami terima.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">CHATIP</div>
+        <p class="footer-desc">Antar danusan dan barang ketinggalan untuk mahasiswa. Operasional Senin–Sabtu, 07.00–18.00.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/6283139721860" target="_blank" rel="noopener noreferrer">WhatsApp: 0831-3972-1860</a>
+        <a href="#hitung">Hitung Ongkir</a>
+        <a href="#pesan">Form Pesan</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <small>© 2026 CHATIP. Semua hak dilindungi.</small>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Action -->
+  <a class="wa-fab" href="https://wa.me/6283139721860?text=Halo%20CHATIP%2C%20saya%20mau%20pesan%20jasa%20antar." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp CHATIP 0831-3972-1860">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.21.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.73-.16 1.41z"/>
+    </svg>
+    <span>Chat WA</span>
+  </a>
 </body>
 </html>
