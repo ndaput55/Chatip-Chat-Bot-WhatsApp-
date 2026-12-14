@@ -223,6 +223,14 @@
 
     var message = buildWhatsAppMessage();
     var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+
+    var readyBox = $("wa-ready-box");
+    var fallbackLink = $("wa-fallback-link");
+    if (readyBox && fallbackLink) {
+      fallbackLink.href = waUrl;
+      readyBox.hidden = false;
+    }
+
     var popup = window.open(waUrl, "_blank");
     if (popup) {
       popup.opener = null;
@@ -230,6 +238,167 @@
       window.location.href = waUrl;
     }
   });
+
+  // Reviews filter & dynamic review submission
+  var activeReviewFilter = "all";
+
+  function updateReviewCounts() {
+    var cards = document.querySelectorAll("#reviews-grid .rev");
+    var total = cards.length;
+    var danus = 0;
+    var tinggal = 0;
+
+    cards.forEach(function (card) {
+      var cat = card.getAttribute("data-cat");
+      if (cat === "danus") danus += 1;
+      if (cat === "tinggal") tinggal += 1;
+    });
+
+    if ($("review-total-count")) $("review-total-count").textContent = String(total);
+    if ($("count-all")) $("count-all").textContent = String(total);
+    if ($("count-danus")) $("count-danus").textContent = String(danus);
+    if ($("count-tinggal")) $("count-tinggal").textContent = String(tinggal);
+  }
+
+  function applyReviewFilter(filter) {
+    activeReviewFilter = filter;
+    document.querySelectorAll(".filter-tab").forEach(function (btn) {
+      var isMatch = btn.getAttribute("data-filter") === filter;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+
+    document.querySelectorAll("#reviews-grid .rev").forEach(function (card) {
+      var cat = card.getAttribute("data-cat");
+      var visible = filter === "all" || cat === filter;
+      card.classList.toggle("is-hidden", !visible);
+      if (visible) {
+        card.classList.add("in");
+      }
+    });
+  }
+
+  document.querySelectorAll(".filter-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyReviewFilter(this.getAttribute("data-filter"));
+    });
+  });
+
+  function createReviewElement(item) {
+    var figure = document.createElement("figure");
+    figure.className = "card rev rev-compact rv in";
+    figure.setAttribute("data-cat", item.cat === "tinggal" ? "tinggal" : "danus");
+
+    var top = document.createElement("div");
+    top.className = "rev-top";
+
+    var stars = document.createElement("div");
+    stars.className = "stars";
+    var count = Math.min(5, Math.max(1, Number(item.rating) || 5));
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", count + " dari 5 bintang");
+    stars.textContent = "★★★★★".slice(0, count) + "☆☆☆☆☆".slice(0, 5 - count);
+
+    var tag = document.createElement("span");
+    tag.className = "rev-tag";
+    tag.textContent = item.cat === "tinggal" ? "Barang ketinggalan" : "Antar danusan";
+
+    top.appendChild(stars);
+    top.appendChild(tag);
+
+    var quote = document.createElement("blockquote");
+    quote.textContent = "“" + item.teks + "”";
+
+    var caption = document.createElement("figcaption");
+    caption.className = "who";
+
+    var av = document.createElement("span");
+    av.className = "av";
+    av.setAttribute("aria-hidden", "true");
+    av.textContent = item.nama.trim().charAt(0).toUpperCase() || "C";
+
+    var meta = document.createElement("span");
+    var b = document.createElement("b");
+    b.textContent = item.nama;
+    var small = document.createElement("small");
+    small.textContent = item.peran || "Pelanggan CHATIP";
+    meta.appendChild(b);
+    meta.appendChild(small);
+
+    caption.appendChild(av);
+    caption.appendChild(meta);
+
+    figure.appendChild(top);
+    figure.appendChild(quote);
+    figure.appendChild(caption);
+
+    return figure;
+  }
+
+  function loadSavedReviews() {
+    var grid = $("reviews-grid");
+    if (!grid) return;
+    try {
+      var saved = JSON.parse(localStorage.getItem("chatip-reviews") || "[]");
+      if (Array.isArray(saved)) {
+        saved.forEach(function (item) {
+          if (item && item.nama && item.teks) {
+            grid.prepend(createReviewElement(item));
+          }
+        });
+      }
+    } catch (e) {}
+    updateReviewCounts();
+    applyReviewFilter(activeReviewFilter);
+  }
+
+  var reviewForm = $("review-form");
+  if (reviewForm) {
+    reviewForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nama = $("rev-nama").value.trim();
+      var peran = $("rev-peran").value.trim();
+      var cat = $("rev-layanan").value;
+      var rating = $("rev-rating").value;
+      var teks = $("rev-teks").value.trim();
+
+      if (!nama || !teks) {
+        $("rev-err").textContent = "Mohon isi nama dan ulasan terlebih dahulu.";
+        return;
+      }
+
+      $("rev-err").textContent = "";
+      var newItem = {
+        nama: nama,
+        peran: peran || "Mahasiswa",
+        cat: cat,
+        rating: rating,
+        teks: teks
+      };
+
+      var grid = $("reviews-grid");
+      if (grid) {
+        grid.prepend(createReviewElement(newItem));
+      }
+
+      try {
+        var existing = JSON.parse(localStorage.getItem("chatip-reviews") || "[]");
+        if (!Array.isArray(existing)) existing = [];
+        existing.push(newItem);
+        localStorage.setItem("chatip-reviews", JSON.stringify(existing));
+      } catch (err) {}
+
+      updateReviewCounts();
+      applyReviewFilter("all");
+      reviewForm.reset();
+      $("rev-status").textContent = "Ulasan berhasil ditambahkan!";
+      setTimeout(function () {
+        $("rev-status").textContent = "";
+      }, 4000);
+    });
+  }
+
+  loadSavedReviews();
 
   $("salin-pesan").addEventListener("click", function () {
     if (!validateForm()) return;

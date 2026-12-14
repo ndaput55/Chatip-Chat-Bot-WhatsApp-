@@ -276,15 +276,24 @@
     <!-- Reviews -->
     <section id="ulasan" class="section section-alt">
       <div class="wrap">
-        <div class="section-head rv">
-          <span class="eyebrow">Cerita Pelanggan</span>
-          <h2 class="title">Sudah terbantu saat mepet jadwal</h2>
+        <div class="section-head reviews-head rv">
+          <div>
+            <span class="eyebrow">Cerita Pelanggan • <span id="review-total-count">12</span> Ulasan</span>
+            <h2 class="title">Sudah terbantu saat mepet jadwal</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter ulasan berdasarkan layanan">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">Semua (<span id="count-all">12</span>)</button>
+            <button type="button" class="filter-tab" data-filter="danus" role="tab" aria-selected="false">Antar Danusan (<span id="count-danus">6</span>)</button>
+            <button type="button" class="filter-tab" data-filter="tinggal" role="tab" aria-selected="false">Barang Ketinggalan (<span id="count-tinggal">6</span>)</button>
+          </div>
         </div>
 
-        <div class="grid3">
-          <figure class="card rev rv" style="--i:0">
-            <div class="rev-media rev-media-1" aria-hidden="true">💻</div>
-            <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+        <div class="grid3 reviews-grid" id="reviews-grid">
+          <figure class="card rev rev-compact rv" data-cat="tinggal" style="--i:0">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Barang ketinggalan</span>
+            </div>
             <blockquote>“Laptop ketinggalan di kos jam 7, jam 8 ada kuis. Kurirnya sampai sebelum kelas mulai, aman banget.”</blockquote>
             <figcaption class="who">
               <span class="av" aria-hidden="true">N</span>
@@ -292,9 +301,11 @@
             </figcaption>
           </figure>
 
-          <figure class="card rev rv" style="--i:1">
-            <div class="rev-media rev-media-2" aria-hidden="true">🍱</div>
-            <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+          <figure class="card rev rev-compact rv" data-cat="danus" style="--i:1">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Antar danusan</span>
+            </div>
             <blockquote>“Pesanan 20 box risoles ke tiga fakultas diantar dalam satu rute. Saya tinggal fokus kuliah &amp; jualan.”</blockquote>
             <figcaption class="who">
               <span class="av" aria-hidden="true">R</span>
@@ -302,16 +313,168 @@
             </figcaption>
           </figure>
 
-          <figure class="card rev rv" style="--i:2">
-            <div class="rev-media rev-media-3" aria-hidden="true">🧥</div>
-            <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+          <figure class="card rev rev-compact rv" data-cat="tinggal" style="--i:2">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Barang ketinggalan</span>
+            </div>
             <blockquote>“Ongkirnya jelas Rp 2.000 per km tanpa biaya aneh-aneh. Jas almamater sampai tepat waktu buat acara.”</blockquote>
             <figcaption class="who">
               <span class="av" aria-hidden="true">S</span>
               <span><b>Salsa</b><small>Mahasiswa semester 3</small></span>
             </figcaption>
           </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="danus" style="--i:3">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Antar danusan</span>
+            </div>
+            <blockquote>“40 pack dimsum buat dana usaha BEM selesai diantar sebelum jam istirahat siang. Rapi pakai box.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">B</span>
+              <span><b>Bagas</b><small>Panitia kepanitiaan</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="tinggal" style="--i:4">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Barang ketinggalan</span>
+            </div>
+            <blockquote>“Charger laptop ketinggalan pas mau presentasi kelompok. Pesan jam 09.10, jam 09.32 udah di tangan.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">D</span>
+              <span><b>Dina</b><small>Mahasiswa semester 4</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="danus" style="--i:5">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Antar danusan</span>
+            </div>
+            <blockquote>“Titip antar 15 pudding cup ke kos-kosan pembeli sekitar kampus, semua sampai utuh nggak tumpah.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">F</span>
+              <span><b>Fajar</b><small>Komunitas kampus</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="tinggal" style="--i:6">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Barang ketinggalan</span>
+            </div>
+            <blockquote>“Berkas tugas cetak dan map praktikum ketinggalan di meja belajar. Untung ada CHATIP, nggak jadi telat kumpul.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">A</span>
+              <span><b>Aulia</b><small>Mahasiswa semester 7</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="danus" style="--i:7">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Antar danusan</span>
+            </div>
+            <blockquote>“Jualan brownies tiap Jumat sekarang tinggal kirim daftar alamat pembeli ke WA admin, langsung diaturin rutenya.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">K</span>
+              <span><b>Kevin</b><small>Himpunan mahasiswa</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="tinggal" style="--i:8">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Barang ketinggalan</span>
+            </div>
+            <blockquote>“Kunci motor kebawa teman ke kos, sedangkan saya masih di gedung kuliah. Kurir CHATIP gercep ambilkan.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">P</span>
+              <span><b>Putri</b><small>Mahasiswa semester 2</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="danus" style="--i:9">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Antar danusan</span>
+            </div>
+            <blockquote>“Sandwich danusan pagi hari nyampe ke pembeli sebelum kelas jam 8. Adminnya ramah dan update terus di WA.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">H</span>
+              <span><b>Hana</b><small>UKM kewirausahaan</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="tinggal" style="--i:10">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Barang ketinggalan</span>
+            </div>
+            <blockquote>“Jas lab ketinggalan 25 menit sebelum praktikum. Baru isi form web, admin langsung respon dan kurir jalan.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">M</span>
+              <span><b>Dimas</b><small>Mahasiswa semester 6</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card rev rev-compact rv" data-cat="danus" style="--i:11">
+            <div class="rev-top">
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <span class="rev-tag">Antar danusan</span>
+            </div>
+            <blockquote>“Antar minuman cup dan snack box ke beberapa titik temu kampus aman banget, kurirnya hafal gedung-gedung fakultas.”</blockquote>
+            <figcaption class="who">
+              <span class="av" aria-hidden="true">T</span>
+              <span><b>Tania</b><small>Panitia event kampus</small></span>
+            </figcaption>
+          </figure>
         </div>
+
+        <details class="add-review-box rv" id="add-review-box">
+          <summary>Pernah pakai CHATIP? Tulis ulasanmu di sini</summary>
+          <form class="review-form" id="review-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="rev-nama">Nama <span class="req">*</span></label>
+                <input type="text" id="rev-nama" placeholder="Contoh: Farhan" required>
+              </div>
+              <div class="field">
+                <label for="rev-peran">Status / Fakultas</label>
+                <input type="text" id="rev-peran" placeholder="Contoh: Mahasiswa Teknik">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="rev-layanan">Layanan</label>
+                <select id="rev-layanan">
+                  <option value="danus">Antar danusan</option>
+                  <option value="tinggal">Barang ketinggalan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rev-rating">Rating</label>
+                <select id="rev-rating">
+                  <option value="5">★★★★★ (5/5)</option>
+                  <option value="4">★★★★☆ (4/5)</option>
+                  <option value="3">★★★☆☆ (3/5)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rev-teks">Ulasan <span class="req">*</span></label>
+              <textarea id="rev-teks" rows="2" placeholder="Ceritakan pengalamanmu memakai kurir CHATIP..." required></textarea>
+            </div>
+            <p class="err" id="rev-err" role="alert"></p>
+            <div class="rev-form-actions">
+              <button type="submit" class="btn btn-primary">Tampilkan Ulasan</button>
+              <span class="copy-status" id="rev-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </details>
       </div>
     </section>
 
@@ -420,6 +583,13 @@
           <button type="submit" class="btn btn-primary btn-block" id="kirim">
             Kirim Pesanan ke WhatsApp
           </button>
+
+          <div class="wa-ready-box" id="wa-ready-box" hidden>
+            <p><strong>Pesanan siap dikirim ke WhatsApp!</strong> Pastikan menekan tombol <b>Kirim / Send</b> di dalam WhatsApp agar admin langsung memprosesnya.</p>
+            <a class="btn btn-wa btn-block" id="wa-fallback-link" href="https://wa.me/6283139721860" target="_blank" rel="noopener noreferrer">
+              Buka WhatsApp Sekarang (0831-3972-1860)
+            </a>
+          </div>
 
           <div class="form-alt-actions">
             <button type="button" class="btn-link" id="salin-pesan">Salin format pesanan</button>

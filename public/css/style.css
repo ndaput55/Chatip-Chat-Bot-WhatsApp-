@@ -906,40 +906,96 @@ tbody tr:hover {
 }
 
 /* Reviews */
+.reviews-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: 700 0.88rem "DM Sans", sans-serif;
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: #14213d;
+}
+
+.reviews-grid {
+  gap: 18px;
+}
+
 .rev {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+}
+
+.rev.is-hidden {
+  display: none;
+}
+
+.rev-compact {
+  padding: 20px;
 }
 
 .rev:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: var(--ink);
-  box-shadow: 0 8px 0 var(--accent);
+  box-shadow: 0 7px 0 var(--accent);
 }
 
-.rev-media {
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 3rem;
+.rev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.rev-media-1 { background: linear-gradient(135deg, #ffe58a, #ffd23f); }
-.rev-media-2 { background: linear-gradient(135deg, #cfe0ff, #9bb8ff); }
-.rev-media-3 { background: linear-gradient(135deg, #ffd9c7, #ffb59a); }
+.rev-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
 
 .stars {
   color: #f5b301;
-  letter-spacing: 3px;
-  font-size: 1.1rem;
+  letter-spacing: 2px;
+  font-size: 1.05rem;
 }
 
 .rev blockquote {
   margin: 0;
   color: var(--ink);
+  font-size: 0.96rem;
+  line-height: 1.55;
 }
 
 .who {
@@ -947,11 +1003,12 @@ tbody tr:hover {
   align-items: center;
   gap: 12px;
   margin-top: auto;
+  padding-top: 4px;
 }
 
 .av {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--accent-ink);
@@ -964,10 +1021,33 @@ tbody tr:hover {
 .who b {
   display: block;
   line-height: 1.2;
+  font-size: 0.95rem;
 }
 
 .who small {
   color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.add-review-box {
+  margin-top: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+.review-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.rev-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 /* Order Section */
@@ -1103,6 +1183,31 @@ textarea {
   font-weight: 500;
   min-height: 1.3em;
   margin: 0 0 10px;
+}
+
+.btn-wa {
+  background: var(--wa);
+  color: var(--wa-ink);
+  border-color: #15803d;
+}
+
+.btn-wa:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.wa-ready-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+}
+
+.wa-ready-box p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
 }
 
 .form-alt-actions {
